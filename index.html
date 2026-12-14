@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Happy 18Th Birthday, Pratima Basyal (Kanxiiii) ❤️</title>
+    <meta name="description" content="A cinematic interactive birthday surprise.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Main persistent background -->
+    <video id="backgroundVideo" muted loop playsinline preload="auto">
+        <!-- Placeholder video, user can replace this file -->
+        <source src="videos/background.MP4" type="video/mp4">
+    </video>
+
+    <!-- Final scene background -->
+    <video id="finalBackgroundVideo" muted loop playsinline preload="auto">
+        <!-- Placeholder video, user can replace this file -->
+        <source src="videos/final-background.mp4" type="video/mp4">
+    </video>
+
+    <!-- Cinematic overlays -->
+    <div id="videoOverlay"></div>
+    <div id="gradientOverlay"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Persistent music -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music controller -->
+    <button id="musicControl" class="hidden">
+        <span class="music-icon">♪</span> <span class="music-text">Music</span>
+    </button>
+
+    <!-- Main experience -->
+    <main id="experience">
+
+        <!-- 1. MYSTERY OPENING -->
+        <section id="mystery" class="active">
+            <div class="mystery-content">
+                <div class="glowing-light"></div>
+                <p id="mystery-text-1" class="fade-text">Someone left something here for you...</p>
+                <p id="mystery-text-2" class="fade-text hidden">Are you curious enough to find out?</p>
+                
+                <div class="mystery-buttons hidden">
+                    <button id="btn-yes" class="primary-btn">Yes, I'm curious ❤️</button>
+                    <button id="btn-no" class="secondary-btn">Maybe later...</button>
+                </div>
+
+                <div id="countdown" class="hidden"></div>
+            </div>
+        </section>
+
+        <!-- 2. DIGITAL GIFT -->
+        <section id="gift" class="hidden">
+            <div class="gift-content">
+                <p class="fade-text gift-text-1">This isn't just a gift...</p>
+                <p class="fade-text gift-text-2 hidden">It's a collection of all the moments that make you special to me.</p>
+                
+                <div class="gift-box-container hidden" id="gift-box-container">
+                    <div class="gift-box">
+                        <div class="gift-lid">
+                           <div class="gift-bow"></div>
+                        </div>
+                        <div class="gift-body">
+                            <div class="gift-ribbon-v"></div>
+                            <div class="gift-ribbon-h"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-open-gift" class="primary-btn hidden">Open My Gift 🎁</button>
+            </div>
+        </section>
+
+        <!-- 3. BIRTHDAY HERO -->
+        <section id="hero" class="hidden">
+            <div class="hero-content">
+                <h1 id="hero-title" class="cinematic-title">Happy 18Th Birthday, Pratima Basyal (Kanxiiii) ❤️</h1>
+                <p id="hero-subtitle" class="cinematic-subtitle">Today isn't just another day... it's the day someone incredibly special came into this world.</p>
+                <button id="btn-enter-memories" class="next-btn">Begin Journey ✨</button>
+            </div>
+        </section>
+
+        <!-- 4. OUR MEMORY UNIVERSE -->
+        <section id="memories" class="hidden">
+            <div class="memory-container" id="memory-container">
+                <div class="glowing-heart-center">❤️</div>
+                <div id="memory-orbit" class="memory-orbit">
+                    <!-- Memories injected by JS -->
+                </div>
+            </div>
+            
+            <div id="memory-modal" class="hidden">
+                <div class="modal-content">
+                    <button id="btn-close-memory" class="close-btn">&times;</button>
+                    <div id="memory-media-container"></div>
+                    <h3 id="memory-title"></h3>
+                    <p id="memory-date"></p>
+                    <p id="memory-caption"></p>
+                </div>
+            </div>
+
+            <button id="btn-next-letter" class="floating-next-btn hidden">Read My Letter 💌</button>
+        </section>
+
+        <!-- 5. THE LETTER -->
+        <section id="letter" class="hidden">
+            <div class="envelope-container" id="envelope-container">
+                <p class="envelope-prompt fade-text">There's something I've wanted to tell you...</p>
+                <div class="envelope" id="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-paper"></div>
+                    <div class="envelope-body"></div>
+                    <div class="wax-seal">❤️</div>
+                </div>
+            </div>
+
+            <div class="letter-paper-view hidden" id="letter-paper-view">
+                <div class="letter-content">
+                    <h2 id="letter-greeting" class="handwritten"></h2>
+                    <p id="letter-body" class="handwritten"></p>
+                </div>
+                <button id="btn-next-story" class="primary-btn mt-4 hidden">Turn the Page 📖</button>
+            </div>
+        </section>
+
+        <!-- 6. "IF OUR STORY WAS A BOOK" -->
+        <section id="story" class="hidden">
+            <h2 class="section-title fade-text">Our Little Story</h2>
+            <div class="book-container">
+                <div class="book" id="book">
+                    <div class="page page-left" id="page-left">
+                        <div class="page-content">
+                            <h3 class="chapter-title" id="chapter-title"></h3>
+                            <p class="chapter-text" id="chapter-content"></p>
+                        </div>
+                        <div class="page-number" id="page-num-left"></div>
+                    </div>
+                    <div class="page page-right" id="page-right">
+                        <!-- Used for turning animation and right side visual -->
+                    </div>
+                </div>
+                <div class="book-controls">
+                    <button id="btn-prev-page" class="nav-btn">&larr; Prev</button>
+                    <button id="btn-next-page" class="nav-btn">Next &rarr;</button>
+                </div>
+            </div>
+            <button id="btn-next-reasons" class="primary-btn mt-4 hidden">100 Reasons Why ✨</button>
+        </section>
+
+        <!-- 7. "100 LITTLE REASONS" -->
+        <section id="reasons" class="hidden">
+            <h2 class="section-title fade-text">Little Reasons Why</h2>
+            <p class="section-subtitle fade-text">Tap a card to read.</p>
+            
+            <div class="reasons-wall" id="reasons-wall">
+                <!-- Reason cards injected by JS -->
+            </div>
+
+            <div id="reason-modal" class="hidden">
+                <div class="reason-modal-content">
+                    <p id="reason-text"></p>
+                    <span id="reason-counter"></span>
+                </div>
+            </div>
+
+            <button id="btn-next-capsule" class="floating-next-btn hidden">Open Time Capsule ⏳</button>
+        </section>
+
+        <!-- 8. TIME CAPSULE -->
+        <section id="capsule" class="hidden">
+            <div class="capsule-content">
+                <h2 class="cinematic-title fade-text">A Message For Future Us</h2>
+                <p class="capsule-prompt fade-text">Some memories shouldn't be forgotten.</p>
+                
+                <div class="digital-capsule" id="digital-capsule">
+                    <div class="capsule-glow"></div>
+                    <div class="capsule-body">
+                        <div class="capsule-inner"></div>
+                    </div>
+                </div>
+
+                <div class="capsule-message hidden" id="capsule-message-container">
+                    <p id="capsule-message-text"></p>
+                    <button id="btn-next-final" class="primary-btn mt-4">One More Thing...</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FINAL SURPRISE -->
+        <section id="final" class="hidden">
+            <div class="final-suspense" id="final-suspense">
+                <p id="final-text-1" class="fade-text hidden">Wait...</p>
+                <p id="final-text-2" class="fade-text hidden">There's one more thing.</p>
+                
+                <div id="final-heart" class="hidden pulse-heart">❤️</div>
+                <p id="final-text-3" class="fade-text hidden mt-2">You thought that was everything?</p>
+
+                <div id="final-countdown" class="hidden"></div>
+            </div>
+
+            <div class="final-celebration hidden" id="final-celebration">
+                <canvas id="fireworksCanvas"></canvas>
+                <div class="celebration-content">
+                    <h1 id="final-message-1" class="cinematic-title huge">Happy 18Th Birthday, Pratima Basyal (Kanxiiii) ❤️</h1>
+                    <p id="final-message-2" class="fade-text mt-4"></p>
+                    <p id="final-message-3" class="fade-text mt-2 italic"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
